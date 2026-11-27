@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="id" data-theme="terang">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; font-src 'self'">
+<title>GarudaPDF</title>
+<link rel="stylesheet" href="../../node_modules/bootstrap-icons/font/bootstrap-icons.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="judul-jendela" id="judul-jendela">
+  <img class="logo-app" src="../../build/icon.png" alt="">
+  <div class="qat" role="toolbar" aria-label="Akses cepat">
+    <button class="qat-btn butuh-dok" data-aksi="simpan" title="Simpan (Ctrl+S)" aria-label="Simpan"><i class="bi bi-floppy"></i></button>
+    <button class="qat-btn butuh-dok" data-aksi="undo" title="Urungkan (Ctrl+Z)" aria-label="Urungkan"><i class="bi bi-arrow-counterclockwise"></i></button>
+    <button class="qat-btn butuh-dok" data-aksi="redo" title="Ulangi (Ctrl+Y)" aria-label="Ulangi"><i class="bi bi-arrow-clockwise"></i></button>
+    <button class="qat-btn butuh-dok" data-aksi="cetak" title="Pratinjau dan cetak (Ctrl+P)" aria-label="Pratinjau dan cetak"><i class="bi bi-printer"></i></button>
+  </div>
+  <div class="judul-teks" id="judul-teks">GarudaPDF</div>
+</div>
+<header class="ribbon">
+  <div class="ribbon-bar">
+    <div class="ribbon-tabs" role="tablist">
+      <button class="rtab" data-rtab="berkas"><i class="bi bi-folder2-open"></i> Berkas</button>
+      <button class="rtab aktif" data-rtab="beranda"><i class="bi bi-house"></i> Beranda</button>
+      <button class="rtab" data-rtab="edit"><i class="bi bi-pencil-square"></i> Edit</button>
+      <button class="rtab" data-rtab="atur"><i class="bi bi-collection"></i> Atur halaman</button>
+      <button class="rtab" data-rtab="komentar"><i class="bi bi-chat-square-text"></i> Komentar</button>
+      <button class="rtab" data-rtab="isi"><i class="bi bi-vector-pen"></i> Isi &amp; TTD</button>
+      <button class="rtab" data-rtab="pena"><i class="bi bi-pencil"></i> Pena</button>
+      <button class="rtab" data-rtab="konversi"><i class="bi bi-arrow-left-right"></i> Konversi</button>
+      <button class="rtab" data-rtab="kompres"><i class="bi bi-file-zip"></i> Kompres</button>
+      <button class="rtab" data-rtab="alat"><i class="bi bi-tools"></i> Alat</button>
+    </div>
+    <div class="ribbon-kanan">
+      <div class="cari-cepat">
+        <i class="bi bi-search"></i>
+        <input id="cari-cepat" type="search" placeholder="Cari di dokumen…  (Ctrl+F)" autocomplete="off">
+      </div>
+      <button class="ikon-btn butuh-dok" data-aksi="simpan" title="Simpan (Ctrl+S)"><i class="bi bi-save"></i><span>Simpan</span></button>
+      <button class="ikon-btn" id="btn-tema" title="Ganti tema"><i class="bi bi-palette"></i><span>Tema</span></button>
+      <button class="ikon-btn" id="btn-ribbon-lipat" title="Sembunyikan/tampilkan pita (memperluas area baca)"><i class="bi bi-chevron-up"></i><span>Sembunyikan pita</span></button>
+      <span class="merek" id="merek"><img class="logo-app" src="../../build/icon.png" alt=""> GarudaPDF</span>
+    </div>
+  </div>
+
+  <div class="ribbon-panels" id="ribbon-panels">
+    <!-- Beranda: yang paling sering dipakai -->
+    <div class="rpanel aktif" data-rpanel="beranda">
+      <div class="grup">
+        <div class="kolom">
+          <button class="bk butuh-dok" data-aksi="undo" title="Urungkan langkah terakhir: edit teks, gambar, komentar, halaman, coretan (Ctrl+Z)"><i class="bi bi-arrow-90deg-left"></i> Urungkan</button>
+          <button class="bk butuh-dok" data-aksi="redo" title="Ulangi langkah yang diurungkan (Ctrl+Y)"><i class="bi bi-arrow-90deg-right"></i> Ulangi</button>
+        </div>
+        <div class="grup-label">Riwayat</div>
+      </div>
+      <div class="grup">
+        <button class="bb" data-aksi="buka" title="Buka PDF (Ctrl+O)"><i class="bi bi-folder2-open"></i><span>Buka</span></button>
+        <button class="bb" data-aksi="pdf-baru" title="Buat PDF kosong: pilih ukuran kertas dan orientasi"><i class="bi bi-file-earmark-plus"></i><span>PDF baru</span></button>
+        <button class="bb butuh-dok" data-aksi="cetak" title="Cetak (Ctrl+P)"><i class="bi bi-printer"></i><span>Cetak</span></button>
+        <div class="grup-label">Dokumen</div>
+      </div>
+      <div class="grup">
+        <button class="bb alat" data-alat="tangan" title="Geser halaman dengan mouse/jari (H)"><i class="bi bi-hand-index"></i><span>Tangan</span></button>
+        <button class="bb alat" data-alat="seleksi" title="Blok teks lalu Ctrl+C untuk menyalin (T)"><i class="bi bi-cursor-text"></i><span>Pilih teks</span></button>
+        <div class="grup-label">Alat</div>
+      </div>
+      <div class="grup">
+        <button class="bb alat" data-alat="edit-teks" title="Ubah tulisan asli PDF langsung di tempatnya"><i class="bi bi-input-cursor-text"></i><span>Edit teks</span></button>
+        <button class="bb alat" data-alat="typewriter" title="Tulis teks baru di atas halaman"><i class="bi bi-fonts"></i><span>Typewriter</span></button>
+        <button class="bb alat" data-alat="highlight" title="Tandai teks dengan warna"><i class="bi bi-highlighter"></i><span>Highlight</span></button>
+        <button class="bb alat" data-alat="pena" title="Coret dengan pena/mouse (P): warna dan tebal di tab Pena"><i class="bi bi-pencil-fill"></i><span>Pena</span></button>
+        <button class="bb butuh-dok" data-aksi="komen-ttd" title="Tempel tanda tangan"><i class="bi bi-vector-pen"></i><span>Tanda tangan</span></button>
+        <div class="grup-label">Sering dipakai</div>
+      </div>
+      <div class="grup">
+        <div class="kolom">
+          <button class="bk" data-aksi="zoom-tambah" title="Perbesar (Ctrl++)"><i class="bi bi-zoom-in"></i> Perbesar</button>
+          <button class="bk" data-aksi="zoom-kurang" title="Perkecil (Ctrl+−)"><i class="bi bi-zoom-out"></i> Perkecil</button>
+          <button class="bk" data-aksi="zoom-asli"><i class="bi bi-1-square"></i> Ukuran asli</button>
+        </div>
+        <div class="kolom">
+          <button class="bk" data-aksi="zoom-lebar" title="Pas lebar (Ctrl+0)"><i class="bi bi-arrows"></i> Pas lebar</button>
+          <button class="bk" data-aksi="zoom-halaman" title="Satu halaman utuh di layar"><i class="bi bi-aspect-ratio"></i> Pas halaman</button>
+        </div>
+        <div class="grup-label">Zoom</div>
+      </div>
+      <div class="grup">
+        <div class="kolom">
+          <button class="bk mode" data-mode="satu"><i class="bi bi-file-earmark"></i> Satu halaman</button>
+          <button class="bk mode" data-mode="terus"><i class="bi bi-file-earmark-text"></i> Gulir terus</button>
+          <button class="bk mode" data-mode="dua"><i class="bi bi-book"></i> Dua halaman</button>
+        </div>
+        <div class="kolom">
+          <button class="bk" data-aksi="putar-kiri" title="Putar tampilan ke kiri"><i class="bi bi-arrow-counterclockwise"></i> Putar kiri</button>
+          <button class="bk" data-aksi="putar-kanan" title="Putar tampilan ke kanan"><i class="bi bi-arrow-clockwise"></i> Putar kanan</button>
+        </div>
+        <div class="grup-label">Tampilan</div>
+      </div>
+      <div class="grup">
+        <div class="kolom">
+          <button class="bk butuh-dok" data-aksi="slideshow-awal" title="Presentasi layar penuh dari halaman pertama (F5)"><i class="bi bi-easel"></i> Slide show</button>
+          <button class="bk butuh-dok" data-aksi="slideshow" title="Presentasi layar penuh dari halaman ini (F11 / Shift+F5)"><i class="bi bi-easel2"></i> Dari hal. ini</button>
+          <button class="bk toggle" id="btn-malam" data-aksi="malam" title="Latar halaman gelap, warna asli dipertahankan"><i class="bi bi-moon-stars"></i> Mode malam</button>
+        </div>
+        <div class="grup-label">Baca</div>
+      </div>
+    </div>
+
+    <!-- Edit: mengubah isi halaman -->
+    <div class="rpanel" data-rpanel="edit">
+      <div class="grup">
+        <div class="kolom">
+          <button class="bk butuh-dok" data-aksi="undo" title="Urungkan langkah terakhir: edit teks, gambar, komentar, halaman, coretan (Ctrl+Z)"><i class="bi bi-arrow-90deg-left"></i> Urungkan</button>
+          <button class="bk butuh-dok" data-aksi="redo" title="Ulangi langkah yang diurungkan (Ctrl+Y)"><i class="bi bi-arrow-90deg-right"></i> Ulangi</button>
+        </div>
+        <div class="grup-label">Riwayat</div>
+      </div>
+      <div class="grup">
+        <button class="bb alat" data-alat="edit-teks" title="Klik teks lalu ketik langsung. Enter = baris baru, Esc = batal, klik di luar = selesai."><i class="bi bi-input-cursor-text"></i><span>Edit teks</span></button>
+        <button class="bb alat" data-alat="edit-objek" title="Pindah/ubah ukuran/hapus gambar, pindahkan kalimat atau satu kata, atau seret dari bagian kosong halaman untuk memblok area (garis tabel, teks, gambar sekaligus; Shift + seret = blok di atas teks). Panah = geser, Del = hapus, Esc = lepas pilihan"><i class="bi bi-image"></i><span>Edit gambar</span></button>
+        <button class="bb alat" data-alat="tangan"><i class="bi bi-hand-index"></i><span>Tangan</span></button>
+        <div class="grup-label">Alat</div>
+      </div>
+      <div class="grup">
+        <div class="kolom" style="padding:6px 2px">
+          <label class="gk"><span>Huruf</span><select id="edit-font" title="Otomatis = font asli dokumen (dari PDF atau Windows). Pilih lainnya untuk memaksa font pengganti."><option value="otomatis">Otomatis (font asli)</option><option value="helvetica">Paksa Helvetica</option><option value="times">Paksa Times</option><option value="courier">Paksa Courier</option></select></label>
+        </div>
+        <div class="kolom">
+          <button class="bk" data-rata="kiri" title="Rata kiri: semua baris paragraf yang sedang diedit dimulai dari tepi kiri"><i class="bi bi-text-left"></i> Rata kiri</button>
+          <button class="bk" data-rata="tengah" title="Tengah: baris paragraf yang sedang diedit di tengah kolomnya"><i class="bi bi-text-center"></i> Tengah</button>
+          <button class="bk" data-rata="penuh" title="Rata kanan-kiri (justify): baris direnggangkan sampai kedua tepi, kecuali baris terakhir"><i class="bi bi-justify"></i> Rata kanan-kiri</button>
+        </div>
+        <div class="grup-label">Teks</div>
+      </div>
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="edit-tambah-gambar"><i class="bi bi-file-earmark-image"></i><span>Tambah</span></button>
+        <button class="bb butuh-dok" data-aksi="gambar-nada" title="Atur terang dan kontras gambar, misalnya supaya tulisan hasil scan yang buram jadi lebih jelas"><i class="bi bi-circle-half"></i><span>Terang &amp; kontras</span></button>
+        <button class="bb butuh-dok" data-aksi="gambar-potong" title="Potong (crop) gambar terpilih: seret tepi kotaknya, lalu Terapkan"><i class="bi bi-crop"></i><span>Potong</span></button>
+        <button class="bb" data-aksi="edit-hapus-objek" title="Hapus gambar atau area terpilih (Del)"><i class="bi bi-trash3"></i><span>Hapus</span></button>
+        <div class="kolom">
+          <button class="bk butuh-dok" data-aksi="gambar-depan" title="Letakkan gambar terpilih di depan teks dan gambar lain"><i class="bi bi-front"></i> Ke depan</button>
+          <button class="bk butuh-dok" data-aksi="gambar-belakang" title="Letakkan gambar terpilih di belakang teks dan gambar lain"><i class="bi bi-back"></i> Ke belakang</button>
+        </div>
+        <div class="grup-label">Gambar</div>
+      </div>
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="atur-watermark" title="Tulisan samar di halaman, misalnya RAHASIA"><i class="bi bi-droplet-half"></i><span>Watermark</span></button>
+        <button class="bb butuh-dok" data-aksi="atur-header"><i class="bi bi-layout-text-sidebar-reverse"></i><span>Header &amp; footer</span></button>
+        <button class="bb butuh-dok" data-aksi="atur-nomor"><i class="bi bi-123"></i><span>Nomor halaman</span></button>
+        <div class="grup-label">Tanda halaman</div>
+      </div>
+    </div>
+
+    <!-- Atur halaman -->
+    <div class="rpanel" data-rpanel="atur">
+      <div class="grup">
+        <div class="kolom">
+          <button class="bk butuh-dok" data-aksi="undo" title="Urungkan langkah terakhir: edit teks, gambar, komentar, halaman, coretan (Ctrl+Z)"><i class="bi bi-arrow-90deg-left"></i> Urungkan</button>
+          <button class="bk butuh-dok" data-aksi="redo" title="Ulangi langkah yang diurungkan (Ctrl+Y)"><i class="bi bi-arrow-90deg-right"></i> Ulangi</button>
+        </div>
+        <div class="grup-label">Riwayat</div>
+      </div>
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="atur-sisip"><i class="bi bi-file-earmark-plus"></i><span>Sisip</span></button>
+        <button class="bb butuh-dok" data-aksi="atur-hapus"><i class="bi bi-file-earmark-x"></i><span>Hapus</span></button>
+        <button class="bb butuh-dok" data-aksi="atur-ganti" title="Ganti dengan halaman dari berkas lain"><i class="bi bi-arrow-left-right"></i><span>Ganti</span></button>
+        <button class="bb butuh-dok" data-aksi="atur-duplikat"><i class="bi bi-files"></i><span>Duplikat</span></button>
+        <div class="grup-label">Halaman</div>
+      </div>
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="atur-tukar"><i class="bi bi-shuffle"></i><span>Tukar</span></button>
+        <button class="bb butuh-dok" data-aksi="atur-balik"><i class="bi bi-sort-down"></i><span>Balik urutan</span></button>
+        <div class="grup-label">Urutan</div>
+      </div>
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="atur-putar-kiri"><i class="bi bi-arrow-counterclockwise"></i><span>Putar kiri</span></button>
+        <button class="bb butuh-dok" data-aksi="atur-putar-kanan"><i class="bi bi-arrow-clockwise"></i><span>Putar kanan</span></button>
+        <div class="grup-label">Putar halaman</div>
+      </div>
+      <div class="grup">
+        <button class="bb" data-aksi="atur-gabung" title="Gabung beberapa PDF jadi satu"><i class="bi bi-intersect"></i><span>Gabung</span></button>
+        <button class="bb butuh-dok" data-aksi="atur-pisah" title="Pisah jadi beberapa PDF"><i class="bi bi-scissors"></i><span>Pisah</span></button>
+        <button class="bb butuh-dok" data-aksi="atur-ekstrak" title="Ambil halaman ke PDF baru"><i class="bi bi-box-arrow-up-right"></i><span>Ekstrak</span></button>
+        <div class="grup-label">Antar berkas</div>
+      </div>
+    </div>
+
+    <!-- Konversi -->
+    <div class="rpanel" data-rpanel="konversi">
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="ke-word" title="Ubah ke dokumen Word (.docx)"><i class="bi bi-file-earmark-word"></i><span>Ke Word</span></button>
+        <button class="bb butuh-dok" data-aksi="ke-excel" title="Ubah ke Excel (.xlsx), satu sheet per halaman"><i class="bi bi-file-earmark-excel"></i><span>Ke Excel</span></button>
+        <button class="bb butuh-dok" data-aksi="ke-ppt" title="Ubah ke PowerPoint (.pptx), satu slide per halaman"><i class="bi bi-file-earmark-ppt"></i><span>Ke PowerPoint</span></button>
+        <button class="bb butuh-dok" data-aksi="ke-gambar" title="Simpan halaman sebagai PNG/JPG"><i class="bi bi-file-earmark-image"></i><span>Ke gambar</span></button>
+        <div class="grup-label">Dari PDF ke</div>
+      </div>
+      <div class="grup">
+        <button class="bb" data-aksi="ke-pdf" title="Ubah gambar atau dokumen Word/Excel/PowerPoint menjadi PDF"><i class="bi bi-file-earmark-pdf"></i><span>Jadikan PDF</span></button>
+        <div class="grup-label">Ke PDF</div>
+      </div>
+    </div>
+
+    <!-- Kompres -->
+    <div class="rpanel" data-rpanel="kompres">
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="kompres-tinggi" title="Gambar tetap tajam, penghematan paling sedikit"><i class="bi bi-file-earmark-image"></i><span>Kualitas tinggi</span></button>
+        <button class="bb butuh-dok" data-aksi="kompres-sedang" title="Pilihan yang disarankan untuk kebanyakan dokumen"><i class="bi bi-file-zip"></i><span>Sedang (disarankan)</span></button>
+        <button class="bb butuh-dok" data-aksi="kompres-kecil" title="Paling kecil, cocok untuk WA atau email"><i class="bi bi-send"></i><span>Paling kecil (WA/email)</span></button>
+        <div class="grup-label">Kompres PDF</div>
+      </div>
+      <div class="grup">
+        <div class="kecil" style="max-width:320px;line-height:1.35;padding:6px 4px">Gambar di dalam PDF diperkecil, teks dan garis tetap tajam. Hasilnya disimpan sebagai berkas baru, berkas asli tidak berubah. PDF yang isinya hanya teks biasanya sudah kecil.</div>
+        <div class="grup-label">Keterangan</div>
+      </div>
+    </div>
+    <!-- Komentar -->
+    <div class="rpanel" data-rpanel="komentar">
+      <div class="grup">
+        <div class="kolom">
+          <button class="bk butuh-dok" data-aksi="undo" title="Urungkan langkah terakhir: edit teks, gambar, komentar, halaman, coretan (Ctrl+Z)"><i class="bi bi-arrow-90deg-left"></i> Urungkan</button>
+          <button class="bk butuh-dok" data-aksi="redo" title="Ulangi langkah yang diurungkan (Ctrl+Y)"><i class="bi bi-arrow-90deg-right"></i> Ulangi</button>
+        </div>
+        <div class="grup-label">Riwayat</div>
+      </div>
+      <div class="grup">
+        <button class="bb alat" data-alat="pilih" title="Pilih komentar: klik untuk memilih, seret untuk memindah, klik sekali lagi pada teks untuk mengubahnya"><i class="bi bi-cursor"></i><span>Pilih</span></button>
+        <button class="bb alat" data-alat="tangan"><i class="bi bi-hand-index"></i><span>Tangan</span></button>
+        <div class="grup-label">Alat</div>
+      </div>
+      <div class="grup">
+        <button class="bb alat" data-alat="typewriter" title="Klik di halaman lalu ketik. Klik teks yang sudah ada untuk mengubahnya."><i class="bi bi-fonts"></i><span>Typewriter</span></button>
+        <button class="bb alat" data-alat="catatan"><i class="bi bi-sticky"></i><span>Catatan</span></button>
+        <div class="grup-label">Teks</div>
+      </div>
+      <div class="grup">
+        <button class="bb alat" data-alat="highlight"><i class="bi bi-highlighter"></i><span>Highlight</span></button>
+        <button class="bb alat" data-alat="underline"><i class="bi bi-type-underline"></i><span>Garis bawah</span></button>
+        <button class="bb alat" data-alat="strikeout"><i class="bi bi-type-strikethrough"></i><span>Coret</span></button>
+        <div class="grup-label">Markup teks</div>
+      </div>
+      <div class="grup">
+        <button class="bb alat" data-alat="kotak"><i class="bi bi-square"></i><span>Kotak</span></button>
+        <button class="bb alat" data-alat="lingkaran"><i class="bi bi-circle"></i><span>Lingkaran</span></button>
+        <button class="bb alat" data-alat="garis"><i class="bi bi-slash-lg"></i><span>Garis</span></button>
+        <button class="bb alat" data-alat="panah"><i class="bi bi-arrow-up-right"></i><span>Panah</span></button>
+        <div class="grup-label">Bentuk</div>
+      </div>
+      <div class="grup">
+        <div class="gaya-komen">
+          <label class="gk" title="Warna tulisan Typewriter, garis, atau tanda"><span>Warna</span><input type="color" id="komen-warna" value="#e11d48"></label>
+          <label class="gk" title="Warna isi kotak/lingkaran"><span>Isi</span><input type="color" id="komen-isi" value="#ffffff"><input type="checkbox" id="komen-isi-aktif" title="Pakai warna isi"></label>
+          <label class="gk"><span>Tebal</span><select id="komen-tebal"><option>1</option><option selected>2</option><option>3</option><option>5</option><option>8</option></select></label>
+          <label class="gk" title="Ukuran tulisan Typewriter"><span>Teks</span><select id="komen-ukuran"><option>9</option><option>10</option><option selected>12</option><option>14</option><option>16</option><option>18</option><option>20</option><option>24</option><option>28</option><option>36</option><option>48</option><option>72</option></select></label>
+          <label class="gk" style="grid-column:1/-1"><span>Opasitas</span><input type="range" id="komen-opasitas" min="10" max="100" value="100"></label>
+        </div>
+        <div class="grup-label">Gaya</div>
+      </div>
+      <div class="grup">
+        <button class="bb" data-aksi="komen-hapus" title="Hapus komentar terpilih (Del)"><i class="bi bi-trash3"></i><span>Hapus</span></button>
+        <button class="bb toggle panel-btn" data-panel="komen" title="Tampilkan daftar komentar"><i class="bi bi-chat-left-text"></i><span>Daftar</span></button>
+        <div class="grup-label">Lainnya</div>
+      </div>
+    </div>
+
+    <!-- Isi & tanda tangan -->
+    <div class="rpanel" data-rpanel="isi">
+      <div class="grup">
+        <button class="bb toggle butuh-dok" id="btn-formulir" data-aksi="edit-formulir" title="Tampilkan kolom formulir supaya bisa diisi"><i class="bi bi-ui-checks"></i><span>Isi formulir</span></button>
+        <button class="bb butuh-dok" data-aksi="edit-ratakan" title="Jadikan isian dan anotasi bagian tetap halaman"><i class="bi bi-layers-half"></i><span>Ratakan</span></button>
+        <div class="grup-label">Formulir</div>
+      </div>
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="komen-ttd" id="btn-ttd"><i class="bi bi-vector-pen"></i><span>Tanda tangan</span></button>
+        <button class="bb butuh-dok" data-aksi="komen-stempel" id="btn-stempel"><i class="bi bi-patch-check"></i><span>Stempel</span></button>
+        <div class="grup-label">Tanda tangan &amp; stempel</div>
+      </div>
+    </div>
+
+    <!-- Pena -->
+    <div class="rpanel" data-rpanel="pena">
+      <div class="grup">
+        <button class="bb alat" data-alat="pena"><i class="bi bi-pencil-fill"></i><span>Pena</span></button>
+        <button class="bb alat" data-alat="stabilo"><i class="bi bi-highlighter"></i><span>Stabilo</span></button>
+        <button class="bb alat" data-alat="penghapus"><i class="bi bi-eraser-fill"></i><span>Penghapus</span></button>
+        <button class="bb alat" data-alat="tangan"><i class="bi bi-hand-index"></i><span>Tangan</span></button>
+        <div class="grup-label">Alat</div>
+      </div>
+      <div class="grup">
+        <div class="warna-baris" id="warna-pena">
+          <button class="warna" data-warna="#e11d48" style="--w:#e11d48" title="Merah"></button>
+          <button class="warna" data-warna="#1d4ed8" style="--w:#1d4ed8" title="Biru"></button>
+          <button class="warna" data-warna="#111111" style="--w:#111111" title="Hitam"></button>
+          <button class="warna" data-warna="#15803d" style="--w:#15803d" title="Hijau"></button>
+          <button class="warna" data-warna="#f59e0b" style="--w:#f59e0b" title="Oranye"></button>
+          <button class="warna" data-warna="#7c3aed" style="--w:#7c3aed" title="Ungu"></button>
+          <label class="warna bebas" title="Warna lain"><i class="bi bi-plus"></i><input type="color" id="warna-bebas"></label>
+        </div>
+        <div class="grup-label">Warna</div>
+      </div>
+      <div class="grup">
+        <div class="tebal-baris" id="tebal-pena">
+          <button class="tebal" data-tebal="1" title="Tipis"><span style="height:2px"></span></button>
+          <button class="tebal" data-tebal="2" title="Sedang"><span style="height:4px"></span></button>
+          <button class="tebal" data-tebal="4" title="Tebal"><span style="height:7px"></span></button>
+          <button class="tebal" data-tebal="8" title="Sangat tebal"><span style="height:11px"></span></button>
+        </div>
+        <div class="grup-label">Tebal pena</div>
+      </div>
+      <div class="grup">
+        <div class="tebal-baris" id="tebal-hapus">
+          <button class="tebal" data-hapus="6" title="Kecil"><i class="bulat" style="--d:8px"></i></button>
+          <button class="tebal" data-hapus="12" title="Sedang"><i class="bulat" style="--d:14px"></i></button>
+          <button class="tebal" data-hapus="24" title="Besar"><i class="bulat" style="--d:22px"></i></button>
+        </div>
+        <div class="grup-label">Ukuran penghapus</div>
+      </div>
+      <div class="grup">
+        <button class="bb" data-aksi="undo" title="Urungkan langkah terakhir (Ctrl+Z)"><i class="bi bi-arrow-90deg-left"></i><span>Urungkan</span><kbd>Ctrl+Z</kbd></button>
+        <button class="bb" data-aksi="redo" title="Ulangi langkah yang diurungkan (Ctrl+Y)"><i class="bi bi-arrow-90deg-right"></i><span>Ulangi</span><kbd>Ctrl+Y</kbd></button>
+        <button class="bb butuh-dok" data-aksi="hapus-tinta-halaman" title="Hapus semua coretan di halaman ini"><i class="bi bi-eraser"></i><span>Bersihkan halaman</span></button>
+        <button class="bb butuh-dok" data-aksi="hapus-tinta-semua" title="Hapus semua coretan pena di seluruh dokumen"><i class="bi bi-trash3"></i><span>Hapus semua coretan</span></button>
+        <div class="grup-label">Coretan</div>
+      </div>
+      <div class="grup">
+        <button class="bb toggle" id="btn-jari" data-aksi="jari"><i class="bi bi-hand-index-thumb"></i><span>Coret dengan jari</span></button>
+        <div class="grup-label">Sentuh</div>
+      </div>
+    </div>
+
+    <!-- Alat -->
+    <div class="rpanel" data-rpanel="alat">
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="alat-ocr" title="Kenali teks pada PDF hasil scan agar bisa dicari, diblok, dan disalin"><i class="bi bi-textarea-t"></i><span>OCR</span></button>
+        <div class="grup-label">PDF scan</div>
+      </div>
+      <div class="grup">
+        <button class="bb butuh-dok" data-aksi="alat-kunci" title="Pasang kata sandi buka / batasi cetak & salin"><i class="bi bi-lock"></i><span>Kunci sandi</span></button>
+        <button class="bb butuh-dok" data-aksi="alat-buka-kunci" title="Hapus kata sandi dari berkas"><i class="bi bi-unlock"></i><span>Hapus sandi</span></button>
+        <div class="grup-label">Keamanan</div>
+      </div>
+      <div class="grup">
+        <button class="bb" data-aksi="cetak-banyak" title="Cetak beberapa PDF sekaligus"><i class="bi bi-printer-fill"></i><span>Cetak banyak</span></button>
+        <div class="grup-label">Cetak</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Berkas: halaman penuh seperti menu File pada aplikasi Office -->
+<section class="backstage" id="backstage" hidden>
+  <nav class="bs-menu">
+    <button class="bs-item" data-bs="buka"><i class="bi bi-folder2-open"></i><span>Buka</span><kbd>Ctrl+O</kbd></button>
+    <button class="bs-item butuh-dok" data-aksi="simpan"><i class="bi bi-save"></i><span>Simpan</span><kbd>Ctrl+S</kbd></button>
+    <button class="bs-item butuh-dok" data-aksi="simpan-sebagai"><i class="bi bi-save2"></i><span>Simpan sebagai</span><kbd>Ctrl+Shift+S</kbd></button>
+    <button class="bs-item butuh-dok" data-aksi="cetak"><i class="bi bi-printer"></i><span>Cetak</span><kbd>Ctrl+P</kbd></button>
+    <button class="bs-item" data-aksi="cetak-banyak"><i class="bi bi-printer-fill"></i><span>Cetak banyak berkas</span></button>
+    <div class="bs-pemisah"></div>
+    <button class="bs-item" data-aksi="ke-pdf"><i class="bi bi-file-earmark-pdf"></i><span>Jadikan PDF</span><small>gambar / Word / Excel / PowerPoint</small></button>
+    <button class="bs-item" data-aksi="atur-gabung"><i class="bi bi-intersect"></i><span>Gabung PDF</span></button>
+    <div class="bs-pemisah"></div>
+    <button class="bs-item butuh-dok" data-aksi="muat-ulang"><i class="bi bi-arrow-counterclockwise"></i><span>Batalkan semua perubahan</span><small>buka ulang dari berkas tersimpan</small></button>
+    <button class="bs-item butuh-dok" data-aksi="tampilkan-folder"><i class="bi bi-folder-symlink"></i><span>Buka folder berkas</span></button>
+    <button class="bs-item butuh-dok" data-bs="info"><i class="bi bi-info-circle"></i><span>Info dokumen</span></button>
+    <button class="bs-item butuh-dok" data-aksi="tutup"><i class="bi bi-x-square"></i><span>Tutup dokumen</span><kbd>Ctrl+W</kbd></button>
+    <div class="bs-pemisah"></div>
+    <button class="bs-item" data-aksi="tema"><i class="bi bi-palette"></i><span>Tema tampilan</span></button>
+    <button class="bs-item" data-bs="tentang"><i class="bi bi-heart"></i><span>Tentang</span><small>dukungan &amp; saran</small></button>
+    <button class="bs-item" data-aksi="keluar"><i class="bi bi-power"></i><span>Keluar</span><kbd>Alt+F4</kbd></button>
+  </nav>
+  <div class="bs-isi">
+    <div class="bs-view aktif" data-bs="buka">
+      <h2><i class="bi bi-folder2-open"></i> Buka</h2>
+      <div class="bs-buka-baris">
+        <button class="tombol-besar" data-aksi="buka"><i class="bi bi-laptop"></i> Komputer…</button>
+        <span class="kecil">atau seret berkas PDF ke jendela ini · pintasan Ctrl+O</span>
+      </div>
+      <div class="mulai-judul" style="margin-top:22px"><span><i class="bi bi-clock-history"></i> Berkas terbaru</span><button class="tautan" id="bs-terbaru-bersihkan">Bersihkan</button></div>
+      <div id="bs-terbaru" class="terbaru-daftar"></div>
+    </div>
+    <div class="bs-view" data-bs="info">
+      <h2><i class="bi bi-info-circle"></i> Info dokumen</h2>
+      <div id="bs-info" class="info-tabel"></div>
+    </div>
+    <div class="bs-view" data-bs="tentang">
+      <h2><img class="logo-app" src="../../build/icon.png" alt=""> GarudaPDF <span class="kecil" id="tentang-versi"></span></h2>
+      <p class="kecil" style="margin:0 0 12px">Aplikasi PDF pribadi: buka, baca, coret, atur halaman, edit, komentar, tanda tangan, OCR, konversi, cetak. Tanpa internet, tanpa iklan, tanpa login. Dibuat oleh Rizki Wahyu Ismadani.</p>
+      <div class="pb-baris">
+        <button class="tombol" id="btn-cek-pembaruan"><i class="bi bi-arrow-repeat"></i> Periksa pembaruan</button>
+        <label class="kecil"><input type="checkbox" id="cek-pembaruan-otomatis" checked> Periksa otomatis saat aplikasi dibuka</label>
+        <span class="kecil" id="pembaruan-status"></span>
+      </div>
+      <p class="kecil" style="margin:0 0 18px;opacity:.8">Pemeriksaan pembaruan hanya membaca nomor versi terbaru dari situs pembuat; tidak ada data Anda yang dikirim. Fitur lain tetap berjalan tanpa internet.</p>
+      <div class="tentang">
+        <div class="kartu">
+          <h3><i class="bi bi-cup-hot"></i> Dukung pengembangan</h3>
+          <p class="kecil" style="margin:0 0 6px">Kalau GarudaPDF membantu pekerjaan Anda, dukungan seikhlasnya sangat berarti.</p>
+          <div class="baris"><span>Bank</span><span class="nilai">Blu BCA</span></div>
+          <div class="baris"><span>No. rekening</span><span><span class="nilai" id="tentang-rek">003298453920</span> <button class="tombol" data-salin="003298453920" title="Salin nomor rekening"><i class="bi bi-clipboard"></i> Salin</button></span></div>
+          <div class="baris"><span>Atas nama</span><span class="nilai">Rizki Wahyu Ismadani</span></div>
+        </div>
+        <div class="kartu">
+          <h3><i class="bi bi-chat-dots"></i> Saran &amp; masukan</h3>
+          <p class="kecil" style="margin:0 0 6px">Ada bug atau ide? Kabari lewat WhatsApp atau email.</p>
+          <div class="baris"><span>WhatsApp</span><span><span class="nilai">0822-3490-5381</span> <button class="tombol" data-buka="https://wa.me/6282234905381?text=Halo%2C%20saya%20pengguna%20GarudaPDF." title="Buka WhatsApp"><i class="bi bi-whatsapp"></i> Chat</button></span></div>
+          <div class="baris"><span>Email</span><span><span class="nilai">rizkiismadani@gmail.com</span> <button class="tombol" data-buka="mailto:rizkiismadani@gmail.com?subject=Saran%20GarudaPDF"><i class="bi bi-envelope"></i> Kirim</button></span></div>
+        </div>
+      </div>
+      <p class="kecil" style="margin-top:18px">Dibangun dengan Electron, MuPDF.js (AGPL), Tesseract.js, docx, exceljs, pptxgenjs. Lisensi GarudaPDF: AGPL-3.0.</p>
+    </div>
+  </div>
+</section>
+
+<div class="saran-alat" id="saran-teks" hidden role="status">
+  <i class="bi bi-cursor-text"></i><span>Ingin memblok atau menyalin teks? Pakai alat Pilih teks.</span>
+  <button class="tombol utama" id="saran-teks-ya">Pilih teks</button>
+  <button class="pita-baru-tutup" id="saran-teks-tutup" title="Tutup" aria-label="Tutup saran"><i class="bi bi-x-lg"></i></button>
+</div>
+
+<div class="pita-baru" id="pita-baru" hidden role="status">
+  <i class="bi bi-arrow-up-circle"></i><span id="pita-baru-teks"></span>
+  <button class="tombol utama" id="pita-baru-lihat">Lihat</button>
+  <button class="pita-baru-tutup" id="pita-baru-tutup" title="Nanti" aria-label="Tutup pemberitahuan"><i class="bi bi-x-lg"></i></button>
+</div>
+
+<div class="doctabs" id="doctabs">
+  <button class="dtab mulai aktif" data-tab="mulai" data-aksi="mulai"><i class="bi bi-house-door"></i> Mulai</button>
+  <div id="doctabs-daftar"></div>
+  <button class="dtab-tambah" data-aksi="buka" title="Buka PDF (Ctrl+O)"><i class="bi bi-plus-lg"></i></button>
+</div>
+
+<main class="badan">
+  <nav class="sisi-ikon" id="sisi-ikon">
+    <button class="panel-btn" data-panel="thumb" title="Thumbnail halaman"><i class="bi bi-grid-3x2-gap"></i></button>
+    <button class="panel-btn" data-panel="outline" title="Bookmark / daftar isi"><i class="bi bi-list-nested"></i></button>
+    <button class="panel-btn" data-panel="cari" title="Hasil pencarian"><i class="bi bi-search"></i></button>
+    <button class="panel-btn" data-panel="komen" title="Daftar komentar"><i class="bi bi-chat-left-text"></i></button>
+  </nav>
+  <aside class="sisi-panel" id="sisi-panel">
+    <div class="panel" data-panel="thumb">
+      <div class="panel-judul">Thumbnail <span class="kecil" id="thumb-jumlah"></span>
+        <span class="panel-alat"><button class="ikon-btn" id="thumb-pilih-semua" title="Pilih semua"><i class="bi bi-check2-all"></i></button><button class="ikon-btn" id="thumb-pilih-tidak" title="Batal pilih"><i class="bi bi-x-circle"></i></button></span>
+      </div>
+      <div class="kecil pilih-info" id="thumb-pilih-info">Klik = buka · lingkaran/Ctrl = pilih banyak · seret = pindah</div>
+      <div class="panel-isi" id="thumb-isi"></div>
+    </div>
+    <div class="panel" data-panel="outline">
+      <div class="panel-judul">Bookmark</div>
+      <div class="panel-isi" id="outline-isi"></div>
+    </div>
+    <div class="panel" data-panel="cari">
+      <div class="panel-judul">Hasil pencarian</div>
+      <div class="cari-kotak">
+        <input id="cari-input" type="search" placeholder="Kata yang dicari…" autocomplete="off">
+        <button class="ikon-btn" id="cari-sebelum" title="Sebelumnya"><i class="bi bi-chevron-up"></i></button>
+        <button class="ikon-btn" id="cari-sesudah" title="Berikutnya"><i class="bi bi-chevron-down"></i></button>
+      </div>
+      <div class="kecil" id="cari-ringkas"></div>
+      <div class="panel-isi" id="cari-isi"></div>
+    </div>
+    <div class="panel" data-panel="komen">
+      <div class="panel-judul">Komentar <span class="kecil" id="komen-jumlah"></span>
+        <span class="panel-alat"><button class="ikon-btn" data-aksi="komen-penulis" title="Nama penulis komentar"><i class="bi bi-person-badge"></i></button><button class="ikon-btn" id="komen-segarkan" title="Segarkan"><i class="bi bi-arrow-repeat"></i></button></span>
+      </div>
+      <div class="panel-isi" id="komen-daftar"></div>
+    </div>
+  </aside>
+
+  <section class="penampil" id="penampil" tabindex="0">
+    <div class="halaman-wadah" id="halaman-wadah"></div>
+    <div class="kursor-hapus" id="kursor-hapus"></div>
+  </section>
+
+  <section class="mulai" id="mulai">
+    <div class="mulai-isi">
+      <div class="mulai-kiri">
+        <h1><img class="logo-app" src="../../build/icon.png" alt=""> GarudaPDF</h1>
+        <p class="kecil" id="mulai-versi"></p>
+        <button class="tombol-besar" data-aksi="buka"><i class="bi bi-folder2-open"></i> Buka PDF…</button>
+        <button class="tombol-besar kedua" data-aksi="pdf-baru"><i class="bi bi-file-earmark-plus"></i> Buat PDF baru…</button>
+        <p class="petunjuk">atau seret berkas PDF ke jendela ini</p>
+      </div>
+      <div class="mulai-kanan">
+        <div class="mulai-judul">
+          <span><i class="bi bi-clock-history"></i> Berkas terbaru</span>
+          <button class="tautan" id="terbaru-bersihkan">Bersihkan</button>
+        </div>
+        <div id="terbaru-daftar" class="terbaru-daftar"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="status" id="status">
+  <div class="status-kiri">
+    <button class="ikon-btn" data-aksi="hal-sebelum" title="Halaman sebelumnya"><i class="bi bi-chevron-left"></i></button>
+    <span class="hal-kotak">Hal. <input id="hal-input" type="text" inputmode="numeric" value="1"> / <span id="hal-total">0</span></span>
+    <button class="ikon-btn" data-aksi="hal-sesudah" title="Halaman berikutnya"><i class="bi bi-chevron-right"></i></button>
+    <span class="status-info" id="status-info"></span>
+  </div>
+  <div class="status-kanan">
+    <button class="ikon-btn mode" data-mode="satu" title="Satu halaman"><i class="bi bi-file-earmark"></i></button>
+    <button class="ikon-btn mode" data-mode="terus" title="Gulir terus"><i class="bi bi-file-earmark-text"></i></button>
+    <button class="ikon-btn mode" data-mode="dua" title="Dua halaman"><i class="bi bi-book"></i></button>
+    <span class="pemisah"></span>
+    <button class="ikon-btn" data-aksi="zoom-kurang" title="Perkecil"><i class="bi bi-dash-lg"></i></button>
+    <select id="zoom-pilih" title="Zoom">
+      <option value="lebar">Pas lebar</option>
+      <option value="halaman">Pas halaman</option>
+      <option value="0.5">50%</option>
+      <option value="0.75">75%</option>
+      <option value="1">100%</option>
+      <option value="1.25">125%</option>
+      <option value="1.5">150%</option>
+      <option value="2">200%</option>
+      <option value="3">300%</option>
+      <option value="4">400%</option>
+    </select>
+    <button class="ikon-btn" data-aksi="zoom-tambah" title="Perbesar"><i class="bi bi-plus-lg"></i></button>
+  </div>
+</footer>
+
+<div class="toasts" id="toasts"></div>
+
+<div class="kemajuan" id="kemajuan" hidden>
+  <div class="km-kepala"><span><span class="spinner"></span><span id="kemajuan-judul"></span></span><button class="tombol" id="kemajuan-batal">Batal</button></div>
+  <div class="km-bar"><div class="km-isi" id="kemajuan-isi"></div></div>
+  <div class="kecil" id="kemajuan-pesan"></div>
+</div>
+
+<div class="slide-bilah" id="slide-bilah" hidden>
+  <button class="ikon-btn" data-slide="awal" title="Halaman pertama (Home)"><i class="bi bi-skip-start-fill"></i></button>
+  <button class="ikon-btn" data-slide="sebelum" title="Sebelumnya (←)"><i class="bi bi-chevron-left"></i></button>
+  <span class="slide-hal" id="slide-hal">1 / 1</span>
+  <button class="ikon-btn" data-slide="sesudah" title="Berikutnya (→ / spasi)"><i class="bi bi-chevron-right"></i></button>
+  <button class="ikon-btn" data-slide="akhir" title="Halaman terakhir (End)"><i class="bi bi-skip-end-fill"></i></button>
+  <span class="pemisah"></span>
+  <button class="ikon-btn berlabel" data-slide="tangan" title="Klik untuk pindah slide (H)"><i class="bi bi-hand-index"></i><span>Pindah</span></button>
+  <button class="ikon-btn berlabel" data-slide="pena" title="Coret (P)"><i class="bi bi-pencil-fill"></i><span>Pena</span></button>
+  <button class="ikon-btn berlabel" data-slide="penghapus" title="Hapus coretan (E)"><i class="bi bi-eraser-fill"></i><span>Hapus</span></button>
+  <button class="ikon-btn berlabel" data-slide="hitam" title="Layar hitam (B)"><i class="bi bi-display"></i><span>Layar hitam</span></button>
+  <span class="pemisah"></span>
+  <button class="ikon-btn berlabel" data-slide="keluar" title="Keluar (Esc)"><i class="bi bi-x-lg"></i><span>Keluar</span></button>
+</div>
+<div class="slide-tirai" id="slide-tirai" hidden></div>
+
+<div class="popover" id="pop-tema" hidden>
+  <div class="pop-judul">Tema aplikasi</div>
+  <div class="tema-pilih">
+    <button class="tema-kartu" data-tema="terang"><span class="contoh terang"></span>Terang</button>
+    <button class="tema-kartu" data-tema="gelap"><span class="contoh gelap"></span>Gelap</button>
+    <button class="tema-kartu" data-tema="sepia"><span class="contoh sepia"></span>Sepia</button>
+  </div>
+  <div class="pop-judul">Warna aksen</div>
+  <div class="aksen-pilih">
+    <button class="aksen" data-aksen="#ea580c" style="--a:#ea580c" title="Oranye GarudaPDF"></button>
+          <button class="aksen" data-aksen="#5b3fa0" style="--a:#5b3fa0"></button>
+    <button class="aksen" data-aksen="#1d4ed8" style="--a:#1d4ed8"></button>
+    <button class="aksen" data-aksen="#0f766e" style="--a:#0f766e"></button>
+    <button class="aksen" data-aksen="#b91c1c" style="--a:#b91c1c"></button>
+    <button class="aksen" data-aksen="#374151" style="--a:#374151"></button>
+  </div>
+</div>
+
+<dialog id="dlg-sandi">
+  <form method="dialog">
+    <h3><i class="bi bi-lock"></i> Dokumen terkunci</h3>
+    <p class="kecil" id="dlg-sandi-nama"></p>
+    <input id="dlg-sandi-input" type="password" placeholder="Kata sandi" autocomplete="off">
+    <p class="kecil salah" id="dlg-sandi-salah" hidden>Kata sandi salah, coba lagi.</p>
+    <div class="dlg-aksi">
+      <button value="batal" class="tombol" type="button" id="dlg-sandi-batal">Batal</button>
+      <button value="ok" class="tombol utama" type="submit">Buka</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-info">
+  <form method="dialog">
+    <h3><i class="bi bi-info-circle"></i> Info dokumen</h3>
+    <div id="dlg-info-isi" class="info-tabel"></div>
+    <div class="dlg-aksi"><button value="ok" class="tombol utama">Tutup</button></div>
+  </form>
+</dialog>
+
+<div class="popover galeri" id="pop-stempel" hidden>
+  <div class="pop-judul">Pilih stempel, lalu klik di halaman</div>
+  <div class="galeri-isi" id="stempel-galeri"></div>
+  <div class="galeri-aksi"><button class="tombol" id="stempel-kustom"><i class="bi bi-plus-lg"></i> Stempel teks sendiri…</button></div>
+</div>
+<div class="popover galeri" id="pop-ttd" hidden>
+  <div class="pop-judul">Pilih tanda tangan, lalu klik di halaman</div>
+  <div class="galeri-isi" id="ttd-galeri"></div>
+  <div class="galeri-aksi"><button class="tombol utama" id="ttd-baru"><i class="bi bi-pencil"></i> Buat baru…</button><button class="tombol" id="ttd-impor"><i class="bi bi-image"></i> Impor PNG…</button></div>
+</div>
+
+<svg class="kp-garis" id="kp-garis" hidden><path id="kp-garis-jalur"></path><circle id="kp-garis-titik" r="4"></circle></svg>
+<div class="komen-popup" id="komen-popup" hidden>
+  <div class="kp-kepala"><span id="kp-judul"></span><button class="ikon-btn" id="kp-tutup" title="Tutup"><i class="bi bi-x-lg"></i></button></div>
+  <div class="kecil" id="kp-meta"></div>
+  <textarea id="kp-teks" rows="2" placeholder="Tulis komentar…"></textarea>
+  <div class="dlg-aksi"><button class="tombol" id="kp-hapus"><i class="bi bi-trash3"></i> Hapus</button><button class="tombol utama" id="kp-simpan">Simpan</button></div>
+</div>
+
+<dialog id="dlg-ttd">
+  <form method="dialog">
+    <h3><i class="bi bi-vector-pen"></i> Buat tanda tangan</h3>
+    <p class="kecil">Gambar dengan mouse, touchpad, pena, atau jari. Latar transparan.</p>
+    <canvas id="ttd-kanvas" width="1200" height="480"></canvas>
+    <div class="ttd-alat">
+      <label>Warna <input type="color" id="ttd-warna" value="#1a1a6e"></label>
+      <label>Tebal <select id="ttd-tebal"><option>2</option><option selected>3</option><option>4</option><option>6</option></select></label>
+      <button type="button" class="tombol" id="ttd-bersih">Bersihkan</button>
+    </div>
+    <input id="ttd-nama" type="text" placeholder="Nama tanda tangan (mis. TTD Rizki)" autocomplete="off">
+    <div class="dlg-aksi"><button value="batal" class="tombol" type="button" id="ttd-batal">Batal</button><button value="ok" class="tombol utama" id="ttd-simpan">Simpan</button></div>
+  </form>
+</dialog>
+
+<dialog id="dlg-form" class="dlg-form">
+  <form method="dialog" id="dlg-form-isi"></form>
+</dialog>
+
+<div class="seret-petunjuk" id="seret-petunjuk" hidden><i class="bi bi-file-earmark-arrow-down"></i> Lepas untuk membuka PDF</div>
+
+<script src="ui.js"></script>
+<script src="ink.js"></script>
+<script src="viewer.js"></script>
+<script src="panels.js"></script>
+<script src="organize.js"></script>
+<script src="comments.js"></script>
+<script src="edit.js"></script>
+<script src="tools.js"></script>
+<script src="app.js"></script>
+<script src="pembaruan.js"></script>
+</body>
+</html>
