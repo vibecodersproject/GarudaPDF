@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="latar" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fb923c"/><stop offset=".55" stop-color="#ea580c"/><stop offset="1" stop-color="#c2410c"/></linearGradient>
+    <linearGradient id="paruh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde047"/><stop offset="1" stop-color="#f59e0b"/></linearGradient>
+    <clipPath id="kotak"><rect x="24" y="24" width="464" height="464" rx="104"/></clipPath>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="url(#latar)"/>
+  <g clip-path="url(#kotak)" transform="translate(28 40) scale(0.86)">
+    <!-- kepala & leher elang (menghadap kanan) -->
+    <path d="M110 520 C 100 400 112 290 156 214 C 194 150 252 118 318 116 C 358 115 390 128 414 148 L 432 168 C 402 168 382 180 368 198 C 352 220 338 238 322 250 C 340 268 352 300 368 350 C 384 400 410 450 440 520 Z" fill="#fff"/>
+    <!-- bulu tengkuk -->
+    <path d="M110 520 C 106 440 110 370 124 318 L 166 360 L 146 398 L 188 414 L 170 470 L 200 520 Z" fill="#fed7aa"/>
+    <!-- paruh bengkok -->
+    <path d="M368 198 C 382 176 406 166 434 168 C 468 170 490 194 490 230 C 490 260 476 284 458 300 C 462 276 454 258 434 252 C 414 246 394 252 374 260 C 354 268 334 264 322 250 C 342 236 354 218 368 198 Z" fill="url(#paruh)"/>
+    <path d="M374 260 C 394 252 414 246 434 252 C 420 260 402 270 384 274 C 368 278 352 274 342 264 C 352 266 364 264 374 260 Z" fill="#b45309"/>
+    <!-- alis tegas & mata -->
+    <path d="M262 184 C 292 166 330 162 366 174 C 340 180 316 192 300 208 Z" fill="#7c2d12"/>
+    <circle cx="318" cy="204" r="15" fill="#1c1917"/>
+    <circle cx="323" cy="199" r="5" fill="#fff"/>
+  </g>
+</svg>

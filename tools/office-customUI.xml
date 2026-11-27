@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<customUI xmlns="http://schemas.microsoft.com/office/2009/07/customui">
+  <ribbon>
+    <tabs>
+      <tab id="garudapdfTab" label="GarudaPDF" insertAfterMso="TabReviewWord">
+        <group id="garudapdfGrupJadikan" label="Jadikan PDF">
+          <button id="garudapdfJadikan" label="Jadikan PDF &amp;&amp; buka" size="large" imageMso="FileSaveAsPdfOrXps" onAction="GarudaPDFJadikan" screentip="Simpan dokumen ini sebagai PDF di folder yang sama, lalu buka di GarudaPDF" />
+          <button id="garudapdfSimpan" label="Simpan sebagai PDF" size="large" imageMso="SaveSelectionToQuickPartGallery" onAction="GarudaPDFSimpan" screentip="Simpan dokumen ini sebagai PDF di folder yang sama (tanpa membuka GarudaPDF)" />
+        </group>
+        <group id="garudapdfGrupApp" label="GarudaPDF">
+          <button id="garudapdfBuka" label="Buka GarudaPDF" size="large" imageMso="FileOpen" onAction="GarudaPDFBuka" screentip="Buka aplikasi GarudaPDF" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
