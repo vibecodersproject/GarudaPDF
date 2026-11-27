@@ -1,0 +1,72 @@
+{
+  "name": "garuda-pdf",
+  "productName": "GarudaPDF",
+  "version": "3.8.1",
+  "description": "Aplikasi PDF desktop: buka, baca, coret, atur halaman, edit, komentar, tanda tangan, OCR, konversi, cetak.",
+  "main": "src/main/main.js",
+  "author": "Rizki Wahyu Ismadani",
+  "license": "AGPL-3.0-only",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "uji": "electron . --uji-screenshot",
+    "ikon": "electron tools/buat-ikon.js",
+    "rilis": "electron-builder --win nsis --x64"
+  },
+  "devDependencies": {
+    "electron": "45.0.0",
+    "electron-builder": "26.0.12",
+    "pdf-lib": "1.17.1"
+  },
+  "dependencies": {
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/ind": "1.0.0",
+    "bootstrap-icons": "1.13.1",
+    "docx": "9.15.0",
+    "exceljs": "4.4.0",
+    "mupdf": "1.28.1",
+    "pptxgenjs": "4.0.1",
+    "tesseract.js": "7.0.0"
+  },
+  "build": {
+    "appId": "id.rwi.garudapdf",
+    "productName": "GarudaPDF",
+    "executableName": "GarudaPDF",
+    "copyright": "© 2026 Rizki Wahyu Ismadani",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": [
+      "src/**/*",
+      "build/icon.png",
+      "package.json",
+      "!**/*.map",
+      "!node_modules/**/{README,readme,CHANGELOG,changelog}*",
+      "!node_modules/**/{test,tests,__tests__,example,examples,docs}/**",
+      "!node_modules/@tesseract.js-data/*/4.0.0/**"
+    ],
+    "asar": false,
+    "extraResources": [{ "from": "build/office", "to": "office", "filter": ["GarudaPDF.dotm", "GarudaPDF.xlam", "GarudaPDF.ppam"] }],
+    "electronLanguages": ["id", "en-US"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.ico",
+      "artifactName": "GarudaPDF-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": true,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GarudaPDF",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "uninstallDisplayName": "GarudaPDF",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh",
+      "installerLanguages": ["id_ID"],
+      "language": "1057"
+    }
+  }
+}

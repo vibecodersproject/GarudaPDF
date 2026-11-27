@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# hasil uji (tangkapan layar, PDF hasil, log)
+uji/_*
+uji/*-hasil-uji.pdf
